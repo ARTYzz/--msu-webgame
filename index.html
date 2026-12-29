@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>แต่งให้เป๊ะ! เกมวิ่งเก็บชุดนิสิต มมส</title>
+<meta name="description" content="เกม Pixel วิ่งเก็บชุดนิสิต 5 ด่าน หลบของผิดระเบียบและภาพลวงตา">
+<meta name="theme-color" content="#241f33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="game">
+  <div id="stage" class="full">
+    <canvas id="view" aria-label="หน้าจอเกม แตะเพื่อกระโดด"></canvas>
+    <div id="hud" hidden>
+      <div class="hud-score"><span class="hud-label">คะแนน</span> <b id="score">0</b>
+        <div class="bar" id="bar"><i id="fill"></i><s id="mark"></s></div>
+        <span class="hud-goal" id="goal"></span></div>
+      <div class="hud-time"><span class="hud-label">เวลา</span> <b id="time">0</b></div>
+      <div class="hud-btns"><button class="ico" id="mute" aria-label="ปิดเสียง"></button><button class="ico" id="pause" aria-label="หยุดเกม"></button></div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <div id="count" hidden></div>
+  </div>
+  <div id="strip" role="status" aria-live="polite" hidden></div>
+</main>
+<div id="screen"></div>
+<noscript>เกมนี้ต้องเปิดใช้ JavaScript</noscript>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/chars.js"></script>
+<script src="js/art.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

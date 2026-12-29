@@ -1,0 +1,176 @@
+:root{--ink:#241f33;--ink2:#3b3552;--yel:#f7c331;--yel2:#c98f17;--gry:#5f647a;--line:#c9cede;--paper:#f3f4f8;--white:#fff;--red:#c93a34;--grn:#23794c;
+  --f:"Chakra Petch","Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--ink);font:500 16px/1.55 var(--f);overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+canvas,img{image-rendering:pixelated}
+#game{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage{position:relative;overflow:hidden;flex:none}
+#stage.full{position:fixed;inset:0}
+#view{display:block;width:100%;height:100%}
+
+/* HUD */
+#hud{position:absolute;inset:0 0 auto;display:flex;gap:8px;align-items:flex-start;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));pointer-events:none}
+#hud>div{background:var(--ink);color:#fff;padding:5px 11px;line-height:1.35}
+.hud-label{color:#c3c7d8;font-size:14px}
+#hud b{font-size:21px;font-variant-numeric:tabular-nums;color:var(--yel)}
+.hud-score{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}
+.bar{position:relative;width:clamp(70px,18vw,170px);height:12px;background:#4a4463}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--gry);transition:width .2s}
+.bar.ok i{background:var(--yel)}
+.bar s{position:absolute;top:-3px;bottom:-3px;width:3px;background:#fff}
+.hud-goal{font-size:14px;color:#fff}
+.hud-time{margin-left:auto}
+.hud-time.low b{color:#ff9a8f}
+#hud>.hud-btns{display:flex;gap:6px;padding:0;background:none}
+.ico{pointer-events:auto;width:44px;height:44px;border:0;background:var(--ink);padding:9px;cursor:pointer}
+.ico svg{width:100%;height:100%;display:block;fill:#fff;shape-rendering:crispEdges}
+.ico:hover svg{fill:var(--yel)}
+#toast{position:absolute;left:50%;top:62px;transform:translateX(-50%);background:var(--yel);color:var(--ink);font-weight:700;padding:5px 16px;width:max-content;max-width:92%;text-align:center;pointer-events:none}
+#count{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#count img{height:min(38%,190px)}
+
+/* แถบคำอธิบายใต้เกม */
+#strip{flex:none;width:100%;height:var(--strip,84px);background:var(--paper);display:flex;align-items:center;justify-content:center;gap:8px 22px;padding:6px 14px;overflow:hidden}
+#strip .grp{display:flex;align-items:center;gap:4px;font-weight:700}
+#strip .grp img{width:34px;height:34px}
+#strip .yes{color:var(--grn)} #strip .no{color:var(--red)}
+#strip.bad{background:var(--red);color:#fff;justify-content:flex-start}
+#strip.info{background:var(--ink2);color:#fff;justify-content:flex-start}
+#strip .big{width:48px;height:48px;flex:none;background:#fff;padding:3px}
+#strip p{margin:0;line-height:1.4}
+#strip p b{display:block}
+
+/* หน้าจอ */
+#screen{position:fixed;inset:0;overflow:auto;display:none;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+#screen.on{display:flex}
+#screen.dim{background:rgba(24,18,44,.62)}
+.wrap{margin:auto;width:100%;max-width:860px}
+.panel{background:var(--paper);padding:22px 24px 24px;clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+h2{font-size:28px;line-height:1.3;font-weight:700}
+h3{font-size:16px;font-weight:700}
+.sub{color:var(--gry)}
+.btn{border:0;cursor:pointer;min-height:50px;padding:9px 24px 13px;font-weight:700;font-size:18px;background:var(--yel);color:var(--ink);box-shadow:inset 0 -5px 0 var(--yel2)}
+.btn:hover{background:#ffd457}
+.btn:active{padding:12px 24px 10px;box-shadow:inset 0 4px 0 var(--yel2)}
+.btn.alt{background:#dde0ea;box-shadow:inset 0 -5px 0 #a9aec2}
+.btn.alt:hover{background:#eceef5}
+.btn.alt:active{box-shadow:inset 0 4px 0 #a9aec2}
+:focus-visible{outline:3px solid #2f6fd6;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+.title{text-align:center;max-width:none;margin:9vh auto auto}
+.title h1 img{display:block;margin:0 auto;max-width:94vw;height:clamp(120px,29vh,250px);object-fit:contain}
+.title p{display:inline-block;background:var(--ink);color:#fff;padding:5px 16px;font-weight:600;font-size:18px}
+.title .row{justify-content:center;margin-top:26px}
+
+/* บัตรนิสิตเลือกตัวละคร */
+.on-dark{color:#fff;text-align:center}
+.on-dark .sub{color:#d9dcec}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,290px));gap:18px;justify-content:center;margin-top:18px}
+.idcard{border:0;padding:0;cursor:pointer;background:var(--paper);color:var(--ink);text-align:center;transition:transform .12s steps(3)}
+.idcard:hover,.idcard:focus-visible{transform:translateY(-8px)}
+.idcard .top{display:block;background:var(--yel);padding:7px;font-weight:700}
+.idcard .top::before{content:"";display:block;width:46px;height:8px;background:var(--ink);margin:0 auto 5px}
+.idcard .pic{display:block;background:#b9d8ee;border-bottom:6px solid var(--gry)}
+.idcard .pic img{display:block;margin:0 auto;height:clamp(180px,42vh,318px);padding-top:10px}
+.idcard .nm{display:block;font-size:21px;font-weight:700;padding:9px 8px 12px}
+
+/* สรุปก่อนเริ่มด่าน */
+.brief-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.stats{display:flex;gap:26px}
+.stats div{line-height:1.25}
+.stats b{display:block;font-size:30px;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.list{background:#fff;padding:12px 14px}
+.list h3{padding-bottom:4px}
+.list.yes h3{color:var(--grn)} .list.no h3{color:var(--red)}
+.list ul{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:9px;padding:3px 0;line-height:1.35}
+.list li img{width:38px;height:38px;flex:none}
+.list li b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.warn{margin-top:16px;background:var(--ink);color:#fff;padding:11px 15px}
+.warn b{color:var(--yel);display:block}
+.how{margin-top:12px}
+
+/* แผนที่ด่าน */
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.lv{border:0;padding:0;background:#fff;cursor:pointer;text-align:left;display:block}
+.lv canvas{display:block;width:100%}
+.lv>span{display:block;padding:6px 9px 9px;line-height:1.35;font-weight:700}
+.lv small{display:block;font-size:14px;font-weight:500;color:var(--gry)}
+.lv:disabled{cursor:not-allowed}
+.lv:disabled canvas{filter:grayscale(1) brightness(.6)}
+.lv:not(:disabled):hover{background:#fff2c4}
+.stars{display:inline-flex;gap:3px;vertical-align:middle}
+.stars img{height:var(--s,18px)}
+
+/* ผลด่าน */
+.result{max-width:600px;text-align:center}
+.result .stars{--s:62px;gap:12px;margin:10px 0 4px}
+.stars img.pop{animation:pop .35s steps(5) both}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.35)}to{transform:scale(1)}}
+.total{font-size:46px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.tally{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.tally span{display:flex;align-items:center;gap:4px;background:#fff;padding:3px 10px 3px 5px;font-weight:700;font-variant-numeric:tabular-nums}
+.tally img{width:32px;height:32px}
+.tally .no{color:var(--red)}
+.result .row{justify-content:center}
+
+/* แต่งตัว */
+.dress{max-width:940px}
+.dress-grid{display:grid;grid-template-columns:minmax(210px,300px) 1fr;gap:22px;align-items:stretch}
+.mirror{background:#b9d8ee;border:8px solid #a9743f;display:grid;place-items:end center;min-height:330px;padding:12px 0 10px;background-image:linear-gradient(115deg,transparent 0 22%,#d3e9f7 22% 34%,transparent 34% 40%,#d3e9f7 40% 44%,transparent 44%)}
+.mirror img{height:min(54vh,424px)}
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px;margin-top:12px}
+.cloth{border:0;background:#fff;padding:7px 5px 8px;cursor:pointer;text-align:center;line-height:1.3;font-size:15px;font-weight:600;box-shadow:inset 0 0 0 3px var(--line)}
+.cloth img{display:block;width:54px;height:54px;margin:0 auto 3px}
+.cloth:hover{box-shadow:inset 0 0 0 3px var(--gry)}
+.cloth[aria-pressed=true]{background:#fff2c4;box-shadow:inset 0 0 0 4px var(--yel2)}
+.cloth.lock{color:var(--gry)}
+.cloth.lock img{filter:brightness(0);opacity:.3}
+.note{margin-top:14px;padding:10px 14px;background:#fff;min-height:48px}
+.note.bad{background:var(--red);color:#fff}
+
+/* รางวัล */
+.reward{max-width:880px}
+.reward-grid{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:26px;align-items:center}
+.reward canvas{width:100%;display:block;image-rendering:auto}
+.field{display:block;margin-top:18px;font-weight:700}
+.namebox{display:grid;grid-template-columns:auto minmax(0,360px);justify-content:center;align-items:center;gap:18px;margin-top:16px}
+.namebox .idcard{cursor:default;transform:none;width:230px}
+.namebox .idcard .pic img{height:clamp(130px,34vh,260px)}
+.namebox .panel{color:var(--ink);text-align:left}
+.namebox .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.namebox .err{color:#c0322f;font-weight:600;min-height:1.6em;margin-top:6px}
+@media (max-width:620px){.namebox{grid-template-columns:minmax(0,340px)}.namebox .idcard{justify-self:center}.namebox .pic img{height:min(26vh,200px)}}
+.field input{display:block;width:100%;max-width:320px;margin-top:4px;min-height:48px;padding:8px 12px;border:3px solid var(--gry);background:#fff;border-radius:0;font-size:17px}
+
+@media (max-width:640px){
+  .panel{padding:18px 15px 20px}
+  h2{font-size:24px}
+  .cols{gap:10px}
+  .list{padding:10px}
+  .list li{font-size:15px;gap:5px}
+  .list li img{width:30px;height:30px}
+  .cards{gap:12px}
+  .levels{grid-template-columns:1fr}
+  .lv{display:grid;grid-template-columns:120px 1fr;align-items:center}
+  .dress-grid,.reward-grid{grid-template-columns:1fr;gap:14px}
+  .mirror{min-height:0}.mirror img{height:230px}
+  .reward-grid canvas{max-width:280px;margin:auto}
+  .rack{grid-template-columns:repeat(3,1fr)}
+  .stats b{font-size:26px}
+  #strip{font-size:15px;gap:6px 12px;flex-wrap:wrap}
+  #strip.bad,#strip.info{flex-wrap:nowrap}
+  #strip .grp img{width:28px;height:28px}
+  .hud-goal{display:none}
+  .row .btn{flex:1 1 auto}
+}
+@media (max-height:460px){
+  #strip{padding:2px 12px}#strip .big{width:40px;height:40px}#strip .grp img{width:28px;height:28px}#strip{font-size:15px}
+  .panel{padding:12px 18px 0}.row{margin-top:10px;position:sticky;bottom:-16px;background:var(--paper);padding:8px 0 12px}.title .row{background:none;position:static}.list li img{width:26px;height:26px}.list li{padding:1px 0;font-size:15px}.cols{margin-top:8px}.warn,.how{margin-top:8px}.list{padding:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

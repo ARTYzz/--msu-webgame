@@ -1,0 +1,7 @@
+global.window = {}; for (const f of ['../js/data.js', '../js/engine.js', './human.js', './windows.js']) require(f); const G = window.G, S = G.SHORT, D = 1 / 60;
+for (let i = 0; i < 5; i++) { const [a, b, rate] = S.win[i], o = [];
+  for (let s = 1; s <= 150; s++) { const w = { good: 0, bad: 0, ghost: 0, jump: 0, dbl: 0, combo: 0, t: [] }; let r; const inw = () => r.t >= a && r.t <= b;
+    r = G.Run(i, 'f', (G.rng(s * 101 + i)() * 1e9) | 0, (t, e) => { if (!inw()) return; if (t in w) w[t]++; if (t === 'jump' && e === 2) w.dbl++; if (t === 'bad') w.t.push(r.t.toFixed(1) + e.type + e.variant + (e.disguise ? 'D' : '') + (e.kind[0] === 'b' ? '' : 'R')); });
+    const h = G.Human(r, s, S.opt); let acc = 0, at0 = 0; while (!r.done) { if (h.act()) r.jump(); acc += r.t >= a && r.t < b ? D * rate : D; while (acc >= 1 / 120 && !r.done) { acc -= 1 / 120; r.step(1 / 120); } if (inw()) w.combo = Math.max(w.combo, r.combo); }
+    const st = G.stars(r.lv, r.score), want = [0, 1, 2, 2, 2][i]; if (st < 2) continue; w.k = w.good + w.dbl * 0.8 + w.ghost * 0.4 + Math.min(w.combo, 9) * 0.5 - Math.abs(w.bad - want) * 4 + (i === 4 && st === 3 ? 3 : 0); o.push([w.k, `s${s} score ${r.score} ${st}* good ${w.good} dbl ${w.dbl} ghost ${w.ghost} combo ${w.combo} bad ${w.t.join(' ')}`]); }
+  o.sort((x, y) => y[0] - x[0]); console.log('L' + (i + 1)); o.slice(0, 4).forEach(q => console.log('  ' + q[0].toFixed(1), q[1])); }
